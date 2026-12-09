@@ -1,40 +1,191 @@
+:root {
+  --bg-void: #08080a;
+  --bg-armor: #111216;
+  --bg-cell: #16181e;
+  --bg-cell-alt: #1c1f27;
+  --blast-orange: #ff5500;
+  --blast-amber: #ffae00;
+  --blast-core: #fff3b0;
+  --text-main: #f4f4f6;
+  --text-muted: #9ca3af;
+  --border-dim: #2b2e38;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 html {
-  font-family: sans-serif;
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--bg-void);
+  color: var(--text-main);
 }
 
+body {
+  margin: 0;
+  padding: 2.5rem 2rem 4.5rem;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 85, 0, 0.22), transparent 42%),
+    radial-gradient(circle at 85% 90%, rgba(255, 174, 0, 0.16), transparent 46%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    var(--bg-void);
+}
+
+/* Full-Scale Explosive Title */
+h1 {
+  margin: 0 auto 1.6rem;
+  max-width: 1400px;
+  font-size: 2.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--blast-core);
+  text-shadow:
+    0 0 10px var(--blast-amber),
+    0 0 26px var(--blast-orange),
+    0 0 48px rgba(255, 85, 0, 0.85);
+  border-left: 6px solid var(--blast-orange);
+  padding-left: 1.1rem;
+}
+
+/* Full-Scale Data Table with Heavy Nitro Glow */
 table {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
   border-collapse: collapse;
-  border: 2px solid rgb(200 200 200);
-  letter-spacing: 1px;
-  font-size: 0.8rem;
-}
-
-td,
-th {
-  border: 1px solid rgb(190 190 190);
-  padding: 10px 20px;
-}
-
-th {
-  background-color: rgb(235 235 235);
-}
-
-td {
-  text-align: center;
-}
-
-tr:nth-child(even) td {
-  background-color: rgb(250 250 250);
-}
-
-tr:nth-child(odd) td {
-  background-color: rgb(245 245 245);
+  background-color: var(--bg-armor);
+  border: 2px solid var(--blast-orange);
+  box-shadow:
+    0 0 24px rgba(255, 85, 0, 0.6),
+    0 0 60px rgba(255, 174, 0, 0.25),
+    inset 0 0 28px rgba(0, 0, 0, 0.85);
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
 }
 
 caption {
-  padding: 10px;
+  caption-side: top;
+  text-align: right;
+  padding: 0 0 0.9rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
 }
 
-.column-border {
-  border: 2px solid black;
+caption a {
+  color: var(--blast-amber);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px dashed var(--blast-orange);
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+caption a:hover {
+  color: var(--blast-core);
+  text-shadow: 0 0 12px var(--blast-orange);
+}
+
+/* Restored Generous Cell Size & Spacing */
+th,
+td {
+  border: 1px solid var(--border-dim);
+  padding: 0.95rem 1.05rem;
+  text-align: center;
+  position: relative;
+  transition:
+    background 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease,
+    box-shadow 0.16s ease,
+    text-shadow 0.16s ease;
+}
+
+/* Column Headers (Name, Mass, Diameter, etc.) */
+thead th {
+  background: linear-gradient(180deg, #231712 0%, #141214 100%);
+  color: var(--blast-amber);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid var(--blast-orange);
+  box-shadow: inset 0 -6px 14px rgba(255, 85, 0, 0.22);
+}
+
+/* Planet Categories (Terrestrial, Jovian, Gas/Ice Giants, Dwarf) */
+tbody th[scope="rowgroup"] {
+  background: linear-gradient(135deg, #1b1e18 0%, #121417 100%);
+  color: var(--text-main);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.84rem;
+  border-right: 2px solid rgba(255, 174, 0, 0.35);
+}
+
+/* Planet Names: Calm Default (No Constant Glow) */
+tbody tr th[scope="row"] {
+  background: #15171d;
+  color: var(--text-main);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  border-left: 2px solid var(--blast-orange);
+  border-right: 2px solid var(--blast-orange);
+}
+
+/* Alternating Data Cells */
+tbody tr:nth-child(odd) td {
+  background: var(--bg-cell);
+}
+
+tbody tr:nth-child(even) td {
+  background: var(--bg-cell-alt);
+}
+
+/* MAXIMUM EXPLOSIVE GLOW on Hover / Focus / Press for Everything Other Than Planets:
+   Column headers, Planet Types, and Data Cells */
+table thead th:hover,
+table thead th:focus,
+table thead th:active,
+table tbody th[scope="rowgroup"]:hover,
+table tbody th[scope="rowgroup"]:focus,
+table tbody th[scope="rowgroup"]:active,
+table tbody tr:nth-child(odd) td:hover,
+table tbody tr:nth-child(even) td:hover,
+table tbody tr:nth-child(odd) td:focus,
+table tbody tr:nth-child(even) td:focus,
+table tbody tr:nth-child(odd) td:active,
+table tbody tr:nth-child(even) td:active {
+  z-index: 2;
+  background: linear-gradient(135deg, #ff5500 0%, #ff8800 55%, #b83200 100%);
+  color: var(--blast-core);
+  font-weight: 900;
+  text-shadow:
+    0 0 8px #ffffff,
+    0 0 18px var(--blast-core),
+    0 0 30px var(--blast-amber);
+  box-shadow:
+    inset 0 0 16px rgba(255, 243, 176, 0.7),
+    0 0 22px var(--blast-orange),
+    0 0 42px rgba(255, 174, 0, 0.85);
+}
+
+/* Single Planet Name Ignition ONLY on Direct Hover / Focus */
+table tbody tr th[scope="row"]:hover,
+table tbody tr th[scope="row"]:focus {
+  z-index: 2;
+  background: var(--blast-orange);
+  color: #08080a;
+  box-shadow:
+    0 0 18px var(--blast-orange),
+    0 0 36px var(--blast-amber);
 }
